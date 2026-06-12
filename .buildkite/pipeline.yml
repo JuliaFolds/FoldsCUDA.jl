@@ -10,8 +10,7 @@ steps:
       - julia -e 'using Run; Run.prepare("test/environments/jl16")'
       - julia -e 'using Run; Run.test(project="test/environments/jl16")'
     agents:
-      queue: "juliagpu"
-      cuda: "*"
+      queue: "cuda"
     if: |
       build.message !~ /^\[skip gpu\]/ &&
       build.message !~ /^\[skip cuda\]/
@@ -28,8 +27,7 @@ steps:
       - julia -e 'using Run; Run.prepare("test/environments/jl17")'
       - julia -e 'using Run; Run.test(project="test/environments/jl17")'
     agents:
-      queue: "juliagpu"
-      cuda: "*"
+      queue: "cuda"
     if: |
       build.message !~ /^\[skip gpu\]/ &&
       build.message !~ /^\[skip cuda\]/
